@@ -1,0 +1,32 @@
+# Options mtlb server ki setting
+# - disable
+# indexes mtlb folder ki file list show krna
+Options -Indexes
+
+# RewriteEngine mtlb URL rewrite system
+# On mtlb enable
+RewriteEngine On
+
+# Redirect root to public/
+# ^$ mtlb empty URL (homepage /)
+# public/ mtlb is path pe bhejo
+# [L] = last rule (yahan ruk jao)
+RewriteRule ^$ public/ [L]
+
+# All other requests to public/
+# RewriteCond = condition (rule chalny se pehle check)
+# %{REQUEST_FILENAME} = user ne jo path manga hai (actual file path)
+# -f = check karo “kya yeh file hai?”
+# ! = NOT
+RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond = condition (rule chalny se pehle check)
+# %{REQUEST_FILENAME} = user ne jo path manga hai (actual path)
+# -d = check karo “kya yeh directory/folder hai?”
+# ! = NOT
+RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule → yeh hai rule jo URL ko rewrite karta hai
+# ^(.*)$ → jo bhi URL hai, poora capture karo (.* = everything)
+# public/$1 → us captured part ko public folder ke andar bhej do
+# $1 = jo bhi capture hua ^(.*)$ se
+# [L] → last rule, yahan ruk jao (aur rules mat check karo)
+RewriteRule ^(.*)$ public/$1 [L]

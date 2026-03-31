@@ -1,0 +1,23 @@
+body {
+  font-family: Arial;
+  margin: 40px;
+}
+
+input,
+button {
+  padding: 8px;
+  width: 250px;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #eee;
+}
